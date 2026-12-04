@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaunaScan — Reconocimiento Animal con Teachable Machine</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🌿</div>
+        <div>
+          <h1>FaunaScan</h1>
+          <p class="brand-sub">Teachable Machine en vivo · 5 especies</p>
+        </div>
+      </div>
+
+      <div id="statusBadge" class="status-badge">
+        <span class="status-dot"></span>
+        <span id="statusText">Cargando modelo...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- Columna izquierda: Visor y controles -->
+    <section class="panel viewer-panel" aria-label="Visor de imagen o cámara">
+      <div id="viewerCard" class="viewer-frame">
+        <div id="liveBadge" class="live-badge hidden">
+          <span class="live-dot"></span>
+          <span>EN VIVO</span>
+        </div>
+
+        <video id="cameraVideo" autoplay playsinline muted class="hidden"></video>
+        <img id="previewImage" alt="Imagen seleccionada para analizar" class="hidden" />
+
+        <div id="viewerPlaceholder" class="viewer-empty">
+          <div class="empty-emblem" aria-hidden="true">🐾</div>
+          <h2>Listo para identificar</h2>
+          <p>Enciende tu cámara o arrastra una fotografía aquí</p>
+        </div>
+
+        <canvas id="cameraCanvas" hidden></canvas>
+      </div>
+
+      <div class="action-bar">
+        <button id="toggleCameraBtn" class="btn btn-forest" type="button">
+          Iniciar cámara
+        </button>
+        <button id="switchCameraBtn" class="btn btn-outline" type="button">
+          Cambiar cámara
+        </button>
+        <input id="fileInput" type="file" accept="image/*" hidden />
+        <button id="uploadBtn" class="btn btn-outline" type="button">
+          Subir foto
+        </button>
+      </div>
+
+      <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+    </section>
+
+    <!-- Columna derecha: Diagnóstico y barras de probabilidad -->
+    <section class="results-column" aria-label="Resultados en tiempo real">
+      <div id="resultCard" class="panel result-hero">
+        <div id="resultEmoji" class="result-avatar" aria-hidden="true">🔍</div>
+        <div class="result-info">
+          <span class="eyebrow">ESPECIE DETECTADA</span>
+          <h2 id="detectText" class="result-title">Esperando imagen...</h2>
+        </div>
+        <div id="topConfidencePill" class="confidence-badge">0.0%</div>
+      </div>
+
+      <div class="panel probs-panel">
+        <div class="panel-head">
+          <h3>Probabilidades en vivo</h3>
+          <span class="panel-hint">Actualización automática</span>
+        </div>
+        <div id="probsList" class="probs-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
